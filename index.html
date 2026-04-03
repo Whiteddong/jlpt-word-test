@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JLPT 단어 시험</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>JLPT 단어 시험</h1>
+        </header>
+
+        <!-- 메인 메뉴 -->
+        <div id="menu" class="screen active">
+            <h2>시험 유형을 선택하세요</h2>
+            <div class="menu-buttons">
+                <button class="menu-btn" onclick="showLevelSelect('test')">JLPT 단어 시험</button>
+                <button class="menu-btn" onclick="showLevelSelect('flashcard')">플래시카드</button>
+            </div>
+            <div class="stats">
+                <p>총 단어 수: <span id="totalWords">0</span></p>
+            </div>
+        </div>
+
+        <!-- 레벨 선택 -->
+        <div id="levelSelect" class="screen">
+            <h2>JLPT 레벨을 선택하세요</h2>
+            <div class="menu-buttons">
+                <button class="menu-btn" onclick="selectLevel('N5_N4')">N5 & N4</button>
+                <button class="menu-btn" onclick="selectLevel('N3')">N3</button>
+                <button class="menu-btn" onclick="selectLevel('N2')">N2</button>
+                <button class="menu-btn" onclick="selectLevel('all')">전체 레벨</button>
+            </div>
+            <button class="back-btn" onclick="goToMenu()">메뉴로 돌아가기</button>
+        </div>
+
+        <!-- 문제 수 선택 -->
+        <div id="questionCountSelect" class="screen">
+            <h2>문제 수를 선택하세요</h2>
+            <div class="menu-buttons">
+                <button class="menu-btn" onclick="startTestWithCount(10)">10문제</button>
+                <button class="menu-btn" onclick="startTestWithCount(20)">20문제</button>
+                <button class="menu-btn" onclick="startTestWithCount(30)">30문제</button>
+            </div>
+            <button class="back-btn" onclick="showScreen('levelSelect')">뒤로 가기</button>
+        </div>
+
+        <!-- 객관식 시험 -->
+        <div id="multipleTest" class="screen">
+            <div class="test-header">
+                <div class="progress">문제 <span id="currentQuestionMC">1</span> / <span id="totalQuestionsMC">10</span></div>
+                <div class="score">정답: <span id="scoreMC">0</span></div>
+            </div>
+            <div class="question-card">
+                <div class="question-text" id="questionTextMC"></div>
+                <div class="options" id="optionsContainer"></div>
+                <div id="feedbackMC" class="feedback"></div>
+            </div>
+            <button class="back-btn" onclick="goToMenu()">메뉴로 돌아가기</button>
+        </div>
+
+        <!-- 플래시카드 -->
+        <div id="flashcard" class="screen">
+            <div class="test-header">
+                <div class="progress">카드 <span id="currentCard">1</span> / <span id="totalCards">10</span></div>
+            </div>
+            <div class="flashcard-container" onclick="flipCard()">
+                <div class="flashcard-inner" id="flashcardInner">
+                    <div class="flashcard-front">
+                        <div id="flashcardFront"></div>
+                        <p class="flip-hint">클릭하여 뒤집기</p>
+                    </div>
+                    <div class="flashcard-back">
+                        <div id="flashcardBack"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="flashcard-controls">
+                <button class="flashcard-btn" onclick="previousCard()">이전</button>
+                <button class="flashcard-btn" onclick="nextCard()">다음</button>
+            </div>
+            <button class="back-btn" onclick="goToMenu()">메뉴로 돌아가기</button>
+        </div>
+
+        <!-- 결과 화면 -->
+        <div id="result" class="screen">
+            <h2>시험 완료!</h2>
+            <div class="result-card">
+                <div class="result-score">
+                    <div class="big-score"><span id="finalScore">0</span> / <span id="finalTotal">10</span></div>
+                    <div class="percentage"><span id="percentage">0</span>%</div>
+                </div>
+                <div class="result-message" id="resultMessage"></div>
+            </div>
+            <div class="result-buttons">
+                <button class="menu-btn" id="wrongAnswerBtn" onclick="downloadWrongAnswersPDF()" style="display: none; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">오답노트 다운로드</button>
+                <button class="menu-btn" onclick="retryTest()">다시 풀기</button>
+                <button class="menu-btn" onclick="goToMenu()">메뉴로 돌아가기</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="words.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
